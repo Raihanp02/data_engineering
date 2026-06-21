@@ -35,3 +35,12 @@ task = SparkSubmitOperator(
     application="/jobs/transform.py",
     conn_id="spark_default"
 )
+
+from airflow.providers.docker.operators.docker import DockerOperator
+
+extract = DockerOperator(
+    task_id="extract_data",
+    image="company/extract:v1",
+    command="python extract.py",
+    docker_url="unix://var/run/docker.sock",
+)
